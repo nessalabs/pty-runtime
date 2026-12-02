@@ -692,12 +692,8 @@ pub fn handoff(
             "session {session} delivered a different byte count than its producer wrote"
         );
     }
-    for session in active..n {
-        assert_eq!(
-            fabric.delivery[session].delivered(),
-            0,
-            "quiet session read"
-        );
+    for delivery in &fabric.delivery[active..n] {
+        assert_eq!(delivery.delivered(), 0, "quiet session read");
     }
     let disordered: u64 = fabric
         .delivery
