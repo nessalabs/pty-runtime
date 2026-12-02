@@ -46,7 +46,9 @@ fn main() {
         let object = out.join(format!("{name}.o"));
         checked(
             Command::new("cc")
-                .args(["-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-fPIC", "-c"])
+                .args([
+                    "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", "-fPIC", "-c",
+                ])
                 .arg(file)
                 .arg("-I")
                 .arg(source.join("include"))
