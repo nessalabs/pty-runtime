@@ -171,7 +171,7 @@ def build(cache, suite, jobs):
             command = [compiler, "-O3", "-Wall", "-Wextra", "-I", str(source / "include"),
                        str(HERE / "native" / (name + ".c")), str(library)]
             if platform.system() == "Linux":
-                command += ["-lm", "-lpthread", "-ldl"]
+                command += ["-lm", "-lpthread", "-ldl", "-lrt"]
             command += ["-o", str(destination / name)]
             checked(command, log=logs / name)
             binaries[name] = destination / name
