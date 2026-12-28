@@ -125,15 +125,13 @@ impl Guardian {
     pub fn service(&mut self) {
         for index in 0..2 {
             if let Some(channel) = &mut self.channels[index] {
-                if self.sent[index] != self.control {
-                    if let Some(kind) = self.control {
-                        if channel
-                            .enqueue(Frame::new(kind, self.generation, [0; 4]))
-                            .is_ok()
-                        {
-                            self.sent[index] = Some(kind);
-                        }
-                    }
+                if self.sent[index] != self.control
+                    && let Some(kind) = self.control
+                    && channel
+                        .enqueue(Frame::new(kind, self.generation, [0; 4]))
+                        .is_ok()
+                {
+                    self.sent[index] = Some(kind);
                 }
                 // A final Retiring/status record may still be readable after a
                 // racing control write fails. Classify loss only after reading it.

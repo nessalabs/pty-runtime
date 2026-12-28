@@ -61,10 +61,10 @@ pub(super) struct Session {
 }
 impl Session {
     pub fn notify(&self) {
-        if let Ok(wake) = self.wake.lock() {
-            if let Some(wake) = wake.as_ref() {
-                let _ = (&**wake).write(&[1]);
-            }
+        if let Ok(wake) = self.wake.lock()
+            && let Some(wake) = wake.as_ref()
+        {
+            let _ = (&**wake).write(&[1]);
         }
     }
     pub fn stop(&self) {
@@ -79,10 +79,10 @@ impl Session {
         self.poke_reader();
     }
     fn poke_reader(&self) {
-        if let Ok(wake) = self.reader_wake.lock() {
-            if let Some(wake) = wake.as_ref() {
-                let _ = (&*wake).write(&[1]);
-            }
+        if let Ok(wake) = self.reader_wake.lock()
+            && let Some(wake) = wake.as_ref()
+        {
+            let _ = (&*wake).write(&[1]);
         }
     }
     pub fn release_wakes(&self) {

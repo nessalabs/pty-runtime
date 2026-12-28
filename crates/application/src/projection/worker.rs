@@ -85,10 +85,9 @@ impl IScheduledWork for ProjectionCoordinator {
             .queue
             .take_next_if(|command| matches!(command, Command::ProcessExited))
             .is_some()
+            && let Err(error) = self.apply_program_exit()
         {
-            if let Err(error) = self.apply_program_exit() {
-                self.fail(error);
-            }
+            self.fail(error);
         }
         self.seal_journal_if_drained(&workspace);
         match Phase::of(residency, &workspace) {

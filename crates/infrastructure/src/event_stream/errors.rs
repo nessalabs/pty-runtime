@@ -50,8 +50,25 @@ impl From<::event_stream::Error> for PublicationError {
             | Error::StreamNotFound
             | Error::StaleIncarnation { .. }
             | Error::StreamUnavailable { .. }
-            | Error::OwnershipLost => SinkFailure::Unavailable,
+            | Error::OwnershipLost
+            | Error::Deposed { .. } => SinkFailure::Unavailable,
             _ => SinkFailure::Other,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn deposed_maps_to_unavailable() {
+        let error = ::event_stream::Error::Deposed {
+            fence: ::event_stream::FenceEpoch(2),
+        };
+        assert_eq!(
+            PublicationError::from(error),
+            PublicationError::Sink(SinkFailure::Unavailable)
+        );
     }
 }

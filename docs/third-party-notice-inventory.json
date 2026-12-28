@@ -175,12 +175,12 @@
     "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
   },
   {
-    "package": "libc 0.2.189",
+    "package": "libc 0.2.192",
     "path": "LICENSE-APACHE",
     "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
   },
   {
-    "package": "libc 0.2.189",
+    "package": "libc 0.2.192",
     "path": "LICENSE-MIT",
     "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
   },
@@ -285,7 +285,7 @@
     "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
   },
   {
-    "package": "tokio 1.53.1",
+    "package": "tokio 1.55.1",
     "path": "LICENSE",
     "sha256": "253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552"
   },

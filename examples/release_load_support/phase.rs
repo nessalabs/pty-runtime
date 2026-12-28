@@ -137,10 +137,10 @@ pub async fn run(
     while population.children.iter().any(|child| !child.phase_done) || cancel.is_some() {
         controls(population, &mut pending, &rtt)?;
         let running = population.children.iter().any(|child| !child.phase_done);
-        if let Some(probe) = &mut cancel {
-            if probe.poll(&population.runtime)? {
-                cancel = None;
-            }
+        if let Some(probe) = &mut cancel
+            && probe.poll(&population.runtime)?
+        {
+            cancel = None;
         }
         // ADR 0004 asks what happens after *all* observers detach while
         // producers keep running. `detached` never attaches any, which is a

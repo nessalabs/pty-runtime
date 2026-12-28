@@ -129,10 +129,10 @@ impl ProjectionRuntime {
             // A failed injected scheduler cannot execute a close wake. After both
             // pools have joined, no external/native work may still own these models.
             for slot in &owned {
-                if let Slot::Owned(projection) = slot {
-                    if projection.status().residency != Residency::Closed {
-                        projection.finish_after_shutdown();
-                    }
+                if let Slot::Owned(projection) = slot
+                    && projection.status().residency != Residency::Closed
+                {
+                    projection.finish_after_shutdown();
                 }
             }
         }

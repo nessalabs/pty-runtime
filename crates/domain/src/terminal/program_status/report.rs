@@ -116,7 +116,7 @@ fn decode(value: &str, limit: usize) -> Option<String> {
     let padding = value.len() - data.len();
     if padding > 2
         || data.len() % 4 == 1
-        || (padding > 0 && (value.len() % 4 != 0 || padding != (4 - data.len() % 4) % 4))
+        || (padding > 0 && (!value.len().is_multiple_of(4) || padding != (4 - data.len() % 4) % 4))
     {
         return None;
     }

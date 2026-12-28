@@ -210,29 +210,29 @@ pub(super) fn write_ready(host: &mut File, session: &Session) {
             Err(e) => failure = Some(error(e)),
         }
     }
-    if failure.is_some() || input.offset == input.bytes.len() {
-        if let Some(mut input) = queues.input.pop_front() {
-            queues.bytes -= input.bytes.len();
-            drop(queues);
-            if failure.is_some() {
-                if let Some(diagnostics) = &session.diagnostics {
-                    diagnostics.count(
-                        pty_runtime_application::diagnostics::CounterKind::FailedOperations,
-                        1,
-                    );
-                }
-            }
-            if let Some(timing) = input.timing.take() {
-                timing.finish(failure.is_none());
-            }
-            if let Some(reply) = input.reply.take() {
-                let written = input.offset;
-                drop(input);
-                let _ = reply.send(WriteOutcome {
-                    written,
-                    error: failure,
-                });
-            }
+    if (failure.is_some() || input.offset == input.bytes.len())
+        && let Some(mut input) = queues.input.pop_front()
+    {
+        queues.bytes -= input.bytes.len();
+        drop(queues);
+        if failure.is_some()
+            && let Some(diagnostics) = &session.diagnostics
+        {
+            diagnostics.count(
+                pty_runtime_application::diagnostics::CounterKind::FailedOperations,
+                1,
+            );
+        }
+        if let Some(timing) = input.timing.take() {
+            timing.finish(failure.is_none());
+        }
+        if let Some(reply) = input.reply.take() {
+            let written = input.offset;
+            drop(input);
+            let _ = reply.send(WriteOutcome {
+                written,
+                error: failure,
+            });
         }
     }
 }

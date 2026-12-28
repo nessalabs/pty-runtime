@@ -18,10 +18,11 @@ pub fn close_unrelated(keep: &[RawFd]) -> io::Result<()> {
     let mut descriptors = Vec::new();
     for entry in std::fs::read_dir("/dev/fd")? {
         let name = entry?.file_name();
-        if let Some(fd) = name.to_str().and_then(|name| name.parse::<RawFd>().ok()) {
-            if fd > 2 && !keep.contains(&fd) {
-                descriptors.push(fd);
-            }
+        if let Some(fd) = name.to_str().and_then(|name| name.parse::<RawFd>().ok())
+            && fd > 2
+            && !keep.contains(&fd)
+        {
+            descriptors.push(fd);
         }
         if descriptors.len() > 65536 {
             return Err(io::Error::new(

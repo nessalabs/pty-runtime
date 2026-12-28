@@ -2177,7 +2177,7 @@ DEALINGS IN THE SOFTWARE.
 
 ## event-stream 0.1.0
 
-Source: `git+https://github.com/nessalabs/event-stream?rev=66ba7525260040d6265276692088dca6dae0737e#66ba7525260040d6265276692088dca6dae0737e`
+Source: `git+https://github.com/nessalabs/event-stream?rev=d514862bcc4a3f914bd282c023bd80ed89caa3f5#d514862bcc4a3f914bd282c023bd80ed89caa3f5`
 
 Declared license: No SPDX license declared
 
@@ -4178,7 +4178,7 @@ DEALINGS IN THE SOFTWARE.
 
 ````
 
-## libc 0.2.189
+## libc 0.2.192
 
 Source: `registry+https://github.com/rust-lang/crates.io-index`
 
@@ -6530,7 +6530,7 @@ DEALINGS IN THE SOFTWARE.
 
 ````
 
-## tokio 1.53.1
+## tokio 1.55.1
 
 Source: `registry+https://github.com/rust-lang/crates.io-index`
 

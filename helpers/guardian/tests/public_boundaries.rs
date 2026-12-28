@@ -93,11 +93,10 @@ fn live_inventory_reports_the_callers_real_session_and_group() {
             pid: observed,
             group: observed_group,
         } = observation
+            && observed == pid
         {
-            if observed == pid {
-                assert_eq!(observed_group, group);
-                found = true;
-            }
+            assert_eq!(observed_group, group);
+            found = true;
         }
     }
     assert!(found, "live caller absent from its own session inventory");

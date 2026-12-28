@@ -92,12 +92,13 @@ impl Anchor {
                 _ => return Err(io::ErrorKind::InvalidData.into()),
             }
         }
-        if self.state == State::Pinned && self.wanted != self.sent {
-            if let Some(kind) = self.wanted {
-                self.channel
-                    .enqueue(Frame::new(kind, self.generation, [0; 4]))?;
-                self.sent = Some(kind);
-            }
+        if self.state == State::Pinned
+            && self.wanted != self.sent
+            && let Some(kind) = self.wanted
+        {
+            self.channel
+                .enqueue(Frame::new(kind, self.generation, [0; 4]))?;
+            self.sent = Some(kind);
         }
         // A member's EOF policy also kills its actual group if its parent dies.
         // A failed socket cannot authorize a numeric replacement signal.

@@ -259,12 +259,12 @@ fn child_write(
         }
         // Observe the actual writable open, never a pre-write approximation.
         #[cfg(test)]
-        if let Some(hook) = hook {
-            if !hook.wait_to_proceed() {
-                let _ = libc::close(fd);
-                let _ = libc::unlink(path.as_ptr());
-                return 1;
-            }
+        if let Some(hook) = hook
+            && !hook.wait_to_proceed()
+        {
+            let _ = libc::close(fd);
+            let _ = libc::unlink(path.as_ptr());
+            return 1;
         }
         let mut offset = 0;
         while offset < bytes.len() {

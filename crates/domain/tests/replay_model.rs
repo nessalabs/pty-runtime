@@ -18,7 +18,7 @@ fn seeded_interleavings_match_an_append_only_ledger() {
             let mut earliest = 0usize;
             let mut rng = seed;
             for step in 0..400 {
-                if random(&mut rng) % 4 == 0 {
+                if random(&mut rng).is_multiple_of(4) {
                     let pressure = random(&mut rng) % 150;
                     actual.retain_at_most(pressure);
                     earliest = earliest.max(all_output.len().saturating_sub(pressure));

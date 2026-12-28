@@ -74,11 +74,11 @@ impl Cancellation {
             if anchor.tick().is_err() {
                 failed = true;
             }
-            if anchor.term_applied {
-                if let Some(targets) = self.term_targets {
-                    for (index, group) in targets.into_iter().enumerate() {
-                        self.term_groups[index] |= group == anchor.group;
-                    }
+            if anchor.term_applied
+                && let Some(targets) = self.term_targets
+            {
+                for (index, group) in targets.into_iter().enumerate() {
+                    self.term_groups[index] |= group == anchor.group;
                 }
             }
         }
@@ -87,33 +87,31 @@ impl Cancellation {
         if backstop_due(self.term_at, self.grace, now) {
             self.request(Kind::Kill);
         }
-        if self.requested != self.applied {
-            if let Some(kind) = self.requested {
-                match workload.signal(if kind == Kind::Kill {
-                    libc::SIGKILL
-                } else {
-                    libc::SIGTERM
-                }) {
-                    Ok(applied) if kind == Kind::Terminate => self.term_direct = applied,
-                    Ok(true)
-                        if kind == Kind::Kill
-                            && self.applied == Some(Kind::Terminate)
-                            && !cleaning =>
-                    {
-                        self.escalation_applied = true;
-                    }
-                    Ok(_) => (),
-                    Err(_) => failed = true,
+        if self.requested != self.applied
+            && let Some(kind) = self.requested
+        {
+            match workload.signal(if kind == Kind::Kill {
+                libc::SIGKILL
+            } else {
+                libc::SIGTERM
+            }) {
+                Ok(applied) if kind == Kind::Terminate => self.term_direct = applied,
+                Ok(true)
+                    if kind == Kind::Kill && self.applied == Some(Kind::Terminate) && !cleaning =>
+                {
+                    self.escalation_applied = true;
                 }
-                for anchor in &mut self.anchors {
-                    anchor.request(kind);
-                }
-                if kind == Kind::Terminate {
-                    self.term_at = Some(now);
-                }
-                self.resample = true;
-                self.applied = Some(kind);
+                Ok(_) => (),
+                Err(_) => failed = true,
             }
+            for anchor in &mut self.anchors {
+                anchor.request(kind);
+            }
+            if kind == Kind::Terminate {
+                self.term_at = Some(now);
+            }
+            self.resample = true;
+            self.applied = Some(kind);
         }
         if cleaning {
             self.resample = false;
