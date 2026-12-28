@@ -17,10 +17,9 @@ impl Inventory {
                 .file_name()
                 .to_str()
                 .and_then(|name| name.parse::<libc::pid_t>().ok())
+                && pid > 0
             {
-                if pid > 0 {
-                    return Some(Ok(pid));
-                }
+                return Some(Ok(pid));
             }
         }
     }

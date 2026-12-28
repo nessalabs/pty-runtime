@@ -195,10 +195,9 @@ impl ProjectionCoordinator {
         if !matches!(
             self.status().residency,
             super::Residency::Closing | super::Residency::Closed
-        ) {
-            if let Ok(services) = self.services() {
-                services.capacity.wait_after(generation, deadline);
-            }
+        ) && let Ok(services) = self.services()
+        {
+            services.capacity.wait_after(generation, deadline);
         }
     }
     /// Take exclusive ownership of the native workspace.

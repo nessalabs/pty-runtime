@@ -182,7 +182,7 @@ pub async fn run(seconds: u64) -> Result<()> {
                 }
             }
         }
-        if turns % 16 == 0 {
+        if turns.is_multiple_of(16) {
             harness.metrics("soak", false)?;
             drop(
                 observe_projection(
@@ -204,7 +204,7 @@ pub async fn run(seconds: u64) -> Result<()> {
             );
             let outcome = observe_projection(
                 children[1].session.resize_projected(
-                    TerminalSize::new(if turns % 32 == 0 { 90 } else { 80 }, 24).unwrap(),
+                    TerminalSize::new(if turns.is_multiple_of(32) { 90 } else { 80 }, 24).unwrap(),
                 ),
                 "periodic_resize",
                 turns,
@@ -219,10 +219,10 @@ pub async fn run(seconds: u64) -> Result<()> {
                 started.elapsed().as_secs_f64()
             );
         }
-        if turns % 32 == 0 {
+        if turns.is_multiple_of(32) {
             let transient = diagnose(
-                harness.spawn(turns % 64 == 0),
-                if turns % 64 == 0 {
+                harness.spawn(turns.is_multiple_of(64)),
+                if turns.is_multiple_of(64) {
                     "transient_spawn_projected"
                 } else {
                     "transient_spawn_raw"
@@ -231,7 +231,7 @@ pub async fn run(seconds: u64) -> Result<()> {
                 None,
             )?;
             harness
-                .finish_observed(transient, turns % 64 != 0, Some(turns))
+                .finish_observed(transient, !turns.is_multiple_of(64), Some(turns))
                 .await?;
         }
         turns += 1;

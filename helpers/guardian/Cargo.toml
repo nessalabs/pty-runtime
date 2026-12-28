@@ -2,14 +2,14 @@
 name = "pty-runtime-guardian"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.89"
 publish = false
 autotests = false
 
 [workspace]
 
 [dependencies]
-libc = "=0.2.189"
+libc = "=0.2.192"
 
 [[bin]]
 name = "pty-runtime-guardian"

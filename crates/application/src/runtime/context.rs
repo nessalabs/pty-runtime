@@ -304,10 +304,10 @@ impl IProcessEvents for SessionEventSink {
         OutputAcceptance::Accepted
     }
     fn wait_for_capacity(&self, deadline: std::time::Instant) {
-        if let Some(context) = self.0.upgrade() {
-            if let Ok(Some(projection)) = context.projection() {
-                projection.wait_for_capacity(deadline);
-            }
+        if let Some(context) = self.0.upgrade()
+            && let Ok(Some(projection)) = context.projection()
+        {
+            projection.wait_for_capacity(deadline);
         }
     }
     fn exited(&self, status: ExitStatus) {

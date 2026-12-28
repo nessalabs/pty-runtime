@@ -82,10 +82,10 @@ impl ProjectionCoordinator {
                         } else {
                             self.journal.resized(resize.size, resize.generation);
                         }
-                    } else if os.is_ok() {
-                        if let Err(error) = model {
-                            self.fail(error);
-                        }
+                    } else if os.is_ok()
+                        && let Err(error) = model
+                    {
+                        self.fail(error);
                     }
                     resize.ticket.complete(Ok(ResizeOutcome {
                         generation: resize.generation,

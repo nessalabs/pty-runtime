@@ -60,13 +60,12 @@ impl ISessionRepository for MemorySessionRepository {
         }
     }
     fn rollback_spawn(&self, id: &SessionId, lifetime: SessionLifetime) {
-        if let Ok(mut entries) = self.entries.lock() {
-            if entries
+        if let Ok(mut entries) = self.entries.lock()
+            && entries
                 .get(id)
                 .is_some_and(|current| current.lifetime() == lifetime)
-            {
-                entries.remove(id);
-            }
+        {
+            entries.remove(id);
         }
     }
 }

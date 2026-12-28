@@ -229,12 +229,12 @@ impl UnixProcessBackend {
             let _ = self.requests.try_send(Message::Shutdown);
         }
         let _ = (&*self.shared.wake).write(&[1]);
-        if let Ok(mut workers) = self.worker.lock() {
-            if let Some((supervisor, spawner)) = workers.take() {
-                // Existing processes are reaped independently of a blocked launch.
-                let _ = supervisor.join();
-                let _ = spawner.join();
-            }
+        if let Ok(mut workers) = self.worker.lock()
+            && let Some((supervisor, spawner)) = workers.take()
+        {
+            // Existing processes are reaped independently of a blocked launch.
+            let _ = supervisor.join();
+            let _ = spawner.join();
         }
     }
 }

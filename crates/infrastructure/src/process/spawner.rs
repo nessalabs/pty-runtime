@@ -85,11 +85,11 @@ pub(super) fn run(
             continue;
         }
         #[cfg(test)]
-        if let Some(hook) = &options.hook {
-            if let Err(error) = hook() {
-                reject(request, error);
-                continue;
-            }
+        if let Some(hook) = &options.hook
+            && let Err(error) = hook()
+        {
+            reject(request, error);
+            continue;
         }
         match spawn::launch(
             &request.command,

@@ -59,37 +59,38 @@ fn run() -> Result<i32> {
             session.cancel()?;
             stopped = Some(Instant::now());
         }
-        if let Some(operation) = &mut writing {
-            if let Some(result) = poll(operation) {
-                let result: WriteOutcome = result;
-                if result.error.is_some() && stopped.is_none() {
-                    return Err(io::Error::other(format!(
-                        "input stopped after {} bytes: {:?}",
-                        result.written, result.error
-                    ))
-                    .into());
-                }
-                writing = None;
+        if let Some(operation) = &mut writing
+            && let Some(result) = poll(operation)
+        {
+            let result: WriteOutcome = result;
+            if result.error.is_some() && stopped.is_none() {
+                return Err(io::Error::other(format!(
+                    "input stopped after {} bytes: {:?}",
+                    result.written, result.error
+                ))
+                .into());
             }
+            writing = None;
         }
-        if let Some(operation) = &mut resizing {
-            if let Some(result) = poll(operation) {
-                if stopped.is_none() {
-                    result?;
-                }
-                resizing = None;
+        if let Some(operation) = &mut resizing
+            && let Some(result) = poll(operation)
+        {
+            if stopped.is_none() {
+                result?;
             }
+            resizing = None;
         }
-        if stopped.is_none() && writing.is_none() {
-            if let Some(count) = host::read(&mut input)? {
-                if count == 0 || input[..count].contains(&29) {
-                    session.cancel()?;
-                    stopped = Some(Instant::now());
-                } else {
-                    writing = Some(session.write(&input[..count])?);
-                }
-                input[..count].fill(0);
+        if stopped.is_none()
+            && writing.is_none()
+            && let Some(count) = host::read(&mut input)?
+        {
+            if count == 0 || input[..count].contains(&29) {
+                session.cancel()?;
+                stopped = Some(Instant::now());
+            } else {
+                writing = Some(session.write(&input[..count])?);
             }
+            input[..count].fill(0);
         }
         if output_offset == output.len() {
             output.clear();
@@ -108,10 +109,10 @@ fn run() -> Result<i32> {
                 _ => return Err(io::Error::other("unexpected replay state").into()),
             }
         }
-        if output_offset < output.len() {
-            if let Some(count) = host::write(&output[output_offset..])? {
-                output_offset += count;
-            }
+        if output_offset < output.len()
+            && let Some(count) = host::write(&output[output_offset..])?
+        {
+            output_offset += count;
         }
         if let Some(completion) = completed {
             if completion.status.supervision_error.is_some()

@@ -267,10 +267,10 @@ impl ICheckpointStore for MemoryProvider {
     }
     fn delete(&self, r: CheckpointRef) -> Result<(), CheckpointError> {
         let mut state = self.0.lock().unwrap();
-        if let Some((found, _)) = state.get(&r.key) {
-            if *found != r {
-                return Err(CheckpointError::NotFound);
-            }
+        if let Some((found, _)) = state.get(&r.key)
+            && *found != r
+        {
+            return Err(CheckpointError::NotFound);
         }
         state.remove(&r.key);
         Ok(())

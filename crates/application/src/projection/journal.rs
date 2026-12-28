@@ -124,10 +124,10 @@ impl Journal {
                     oldest: state.order.boundary().cursor,
                 });
             };
-            if matches!(result, TransferRead::Pending) {
-                if let Some(slot) = state.observers.get_mut(&id) {
-                    *slot = next_waker.take();
-                }
+            if matches!(result, TransferRead::Pending)
+                && let Some(slot) = state.observers.get_mut(&id)
+            {
+                *slot = next_waker.take();
             }
             Ok(result)
         })();

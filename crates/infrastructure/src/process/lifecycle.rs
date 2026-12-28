@@ -78,10 +78,13 @@ impl OwnedProcess {
     }
     pub fn reap(&mut self) {
         self.guardian.service();
-        if self.guardian.take_escalation_applied() {
-            if let Some(diagnostics) = &self.session.diagnostics {
-                diagnostics.count(pty_runtime_application::diagnostics::CounterKind::AcknowledgedWorkloadEscalations, 1);
-            }
+        if self.guardian.take_escalation_applied()
+            && let Some(diagnostics) = &self.session.diagnostics
+        {
+            diagnostics.count(
+                pty_runtime_application::diagnostics::CounterKind::AcknowledgedWorkloadEscalations,
+                1,
+            );
         }
         if self.guardian.take_term_applied() {
             let timing = self
@@ -131,13 +134,13 @@ impl OwnedProcess {
                 .and_then(|mut queues| queues.resize.take());
             if let Some(resize) = resize {
                 let outcome = super::endpoints::resize(&self.host, resize.size);
-                if outcome.is_err() {
-                    if let Some(diagnostics) = &self.session.diagnostics {
-                        diagnostics.count(
-                            pty_runtime_application::diagnostics::CounterKind::FailedOperations,
-                            1,
-                        );
-                    }
+                if outcome.is_err()
+                    && let Some(diagnostics) = &self.session.diagnostics
+                {
+                    diagnostics.count(
+                        pty_runtime_application::diagnostics::CounterKind::FailedOperations,
+                        1,
+                    );
                 }
                 if let Some(timing) = resize.timing {
                     timing.finish(outcome.is_ok());
