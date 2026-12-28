@@ -11,7 +11,7 @@ the [platform table](docs/README.md#platform).
 
 ## Get started
 
-You need Python 3.9+, a C compiler and Rust 1.85+.
+You need Python 3.9+, a C compiler and Rust 1.89+.
 
 ```sh
 python3 scripts/gate.py               # the full check: builds, lints, tests
